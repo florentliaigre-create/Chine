@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notre voyage en Chine — 29 juin au 22 juillet 2025</title>
+<style>
+  :root{
+    /* Encre & papier */
+    --paper:#ECE6D8;          /* papier de riz */
+    --paper-2:#E4DDCC;        /* papier ombré */
+    --ink:#211F1B;            /* encre sumi */
+    --ink-soft:#4A463E;       /* encre diluée */
+    --mist:#857F70;           /* gris brume (secondaire) */
+    --line:#CBC2AE;           /* trait léger */
+    --seal:#B23A2E;           /* rouge vermillon (sceau) */
+    /* Accents par ville */
+    --c-changsha:#B83A2C;
+    --c-zhangjiajie:#3C8467;
+    --c-furong:#2C7E7C;
+    --c-fenghuang:#B58A2C;
+    --c-guilin:#37658C;
+    --c-yangshuo:#BE6F2C;
+    --c-chongqing:#C84E25;
+
+    --serif:"Cambria","Hoefler Text",Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --cjk:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",var(--sans);
+
+    --maxw:920px;
+    --pad:clamp(1.25rem,5vw,3rem);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      radial-gradient(115% 80% at 50% -10%, rgba(255,255,255,.45), transparent 60%),
+      radial-gradient(120% 60% at 100% 100%, rgba(120,108,84,.10), transparent 55%),
+      repeating-linear-gradient(0deg, rgba(120,108,84,.018) 0 2px, transparent 2px 4px);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  ::selection{background:rgba(178,58,46,.18)}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+  /* ---------- Jauge de déroulé (le rouleau) ---------- */
+  .scroll-rail{position:fixed;top:0;left:max(10px,calc((100vw - var(--maxw))/2 - 34px));
+    width:2px;height:100vh;background:var(--line);z-index:40;display:none}
+  .scroll-rail__fill{position:absolute;top:0;left:0;width:100%;height:0;
+    background:linear-gradient(var(--seal),var(--ink));}
+  @media(min-width:1080px){ .scroll-rail{display:block} }
+
+  /* ---------- Nav latérale (les étapes) ---------- */
+  .dotnav{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:40;
+    display:none;flex-direction:column;gap:14px;align-items:center}
+  @media(min-width:1080px){ .dotnav{display:flex} }
+  .dotnav a{width:11px;height:11px;border-radius:50%;background:transparent;
+    border:1.5px solid var(--mist);display:block;transition:transform .25s,background .25s,border-color .25s;
+    position:relative}
+  .dotnav a:hover,.dotnav a.active{transform:scale(1.35);background:var(--dot,var(--ink));border-color:var(--dot,var(--ink))}
+  .dotnav a::after{content:attr(data-label);position:absolute;right:20px;top:50%;transform:translateY(-50%);
+    white-space:nowrap;font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;color:var(--ink);
+    background:var(--paper);padding:2px 9px;border:1px solid var(--line);border-radius:20px;
+    opacity:0;pointer-events:none;transition:opacity .2s}
+  .dotnav a:hover::after,.dotnav a:focus-visible::after{opacity:1}
+  a:focus-visible{outline:2px solid var(--seal);outline-offset:3px;border-radius:3px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;
+    justify-content:center;padding-block:8vh 6vh;overflow:hidden}
+  .hero__eyebrow{font-size:.82rem;letter-spacing:.32em;text-transform:uppercase;color:var(--mist);
+    font-weight:600;margin-bottom:1.1rem}
+  .hero__zh{position:absolute;top:50%;left:50%;transform:translate(-50%,-46%);
+    font-family:var(--cjk);font-weight:700;font-size:min(46vw,560px);color:rgba(178,58,46,.05);
+    line-height:1;letter-spacing:.05em;z-index:0;pointer-events:none;user-select:none;white-space:nowrap}
+  .hero__inner{position:relative;z-index:2}
+  .hero h1{font-family:var(--serif);font-weight:700;
+    font-size:clamp(2.6rem,9vw,5.4rem);line-height:1.02;margin:.2rem 0 .6rem;
+    letter-spacing:-.01em;max-width:14ch}
+  .hero h1 em{font-style:italic;color:var(--seal)}
+  .hero__sub{font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--ink-soft);max-width:34ch;
+    font-style:italic;font-family:var(--serif)}
+  .hero__by{margin-top:1.5rem;font-size:.9rem;letter-spacing:.05em;color:var(--mist)}
+  .hero__by b{color:var(--ink);font-weight:600}
+
+  /* Tracé de la route (un seul trait de pinceau) */
+  .route{position:relative;z-index:2;margin-top:clamp(2rem,6vh,4rem)}
+  .route svg{width:100%;height:auto;display:block;overflow:visible}
+  .route__path{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+  .route__path--ghost{stroke:var(--seal);stroke-width:5;opacity:.16;filter:blur(1px)}
+  .route__stop{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+  .route__stop--start{stroke:var(--mist)}
+  .route__label{font-family:var(--sans);font-size:13px;fill:var(--ink);font-weight:600;letter-spacing:.01em}
+  .route__label--muted{fill:var(--mist);font-weight:500}
+  .route__hint{margin-top:1rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+
+  .scrollcue{position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);z-index:2;
+    color:var(--mist);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;text-align:center}
+  .scrollcue span{display:block;width:1px;height:34px;background:var(--mist);margin:.6rem auto 0;
+    transform-origin:top;animation:cue 2.4s ease-in-out infinite}
+  @keyframes cue{0%,100%{transform:scaleY(.3);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+
+  /* ---------- Blocs récit (intro / départ / retour) ---------- */
+  .band{padding-block:clamp(3.5rem,9vh,6rem);position:relative}
+  .eyebrow{font-size:.78rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600;
+    color:var(--mist);margin-bottom:1rem;display:flex;align-items:center;gap:.7rem}
+  .eyebrow::before{content:"";width:26px;height:1px;background:currentColor;display:inline-block}
+  .band h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.9rem,5vw,3rem);
+    line-height:1.08;margin:0 0 1.1rem;letter-spacing:-.01em}
+  .lede{font-size:clamp(1.1rem,2.4vw,1.3rem);color:var(--ink-soft);max-width:52ch;
+    font-family:var(--serif)}
+  .band p.body{max-width:60ch;color:var(--ink-soft)}
+
+  /* étapes vol */
+  .legs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;
+    margin-top:2rem;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .leg{background:var(--paper);padding:1.3rem 1.2rem;display:flex;flex-direction:column;gap:.3rem}
+  .leg__ico{width:30px;height:30px;color:var(--seal);margin-bottom:.4rem}
+  .leg b{font-family:var(--serif);font-size:1.05rem}
+  .leg span{font-size:.85rem;color:var(--mist)}
+
+  /* ---------- Séparateur montagnes à l'encre ---------- */
+  .ridge{display:block;width:100%;height:clamp(60px,12vw,120px);margin-top:1.5rem}
+  .ridge path{transition:fill .4s}
+
+  /* ---------- Chapitre ville ---------- */
+  .chapter{position:relative;padding-block:clamp(3rem,8vh,5.5rem)}
+  .chapter__zh{position:absolute;top:1.5rem;right:-1rem;font-family:var(--cjk);font-weight:700;
+    font-size:clamp(7rem,26vw,20rem);line-height:.8;color:var(--accent);opacity:.07;z-index:0;
+    pointer-events:none;user-select:none}
+  .chapter__head{position:relative;z-index:1}
+  .stage{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;font-weight:700;
+    color:var(--accent);margin-bottom:.7rem}
+  .stage .num{font-family:var(--serif);font-style:italic;margin-right:.5rem}
+  .chapter h2{font-family:var(--serif);font-weight:700;font-size:clamp(2.4rem,7vw,4.2rem);
+    line-height:1;margin:0 0 .2rem;letter-spacing:-.015em}
+  .chapter__pin{font-family:var(--cjk);font-size:1.05rem;color:var(--accent);font-weight:600;
+    margin-left:.1rem}
+  .chapter__amb{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2.6vw,1.45rem);
+    color:var(--ink-soft);max-width:42ch;margin:.9rem 0 0}
+
+  .facts{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;position:relative;z-index:1}
+  .fact{border:1px solid var(--line);border-radius:30px;padding:.42rem 1rem;font-size:.86rem;
+    color:var(--ink-soft);background:rgba(255,255,255,.35)}
+  .fact b{color:var(--accent);font-weight:700;font-family:var(--serif)}
+
+  /* moments forts */
+  .moments{margin-top:2.4rem;position:relative;z-index:1;display:grid;gap:1.4rem}
+  .moment{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:start}
+  .moment__n{font-family:var(--serif);font-weight:700;font-size:1.1rem;color:var(--paper);
+    background:var(--accent);width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;
+    flex:none;margin-top:.15rem;line-height:1}
+  .moment h3{font-family:var(--serif);font-size:1.2rem;margin:.1rem 0 .25rem;line-height:1.2}
+  .moment p{margin:0;color:var(--ink-soft);max-width:58ch}
+
+  /* sceau « le saviez-vous » */
+  .seal-card{margin-top:2.4rem;position:relative;z-index:1;display:grid;
+    grid-template-columns:auto 1fr;gap:1.4rem;align-items:center;
+    background:rgba(255,255,255,.42);border:1px solid var(--line);border-radius:16px;
+    padding:1.5rem 1.6rem}
+  .seal{width:74px;height:74px;flex:none;transform:rotate(-6deg)}
+  .seal-card__txt .k{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--seal);font-weight:700;margin-bottom:.35rem}
+  .seal-card__txt p{margin:0;font-family:var(--serif);font-style:italic;font-size:1.08rem;
+    color:var(--ink);line-height:1.5}
+
+  /* bandeau culinaire */
+  .table{margin-top:2.2rem;position:relative;z-index:1}
+  .table__h{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;
+    color:var(--mist);margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+  .table__h svg{width:18px;height:18px;color:var(--accent)}
+  .dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem 1.5rem}
+  .dish{display:flex;gap:.6rem;align-items:baseline;padding:.5rem 0;border-bottom:1px dashed var(--line)}
+  .dish b{font-family:var(--serif);font-weight:600;white-space:nowrap}
+  .dish span{color:var(--mist);font-size:.92rem}
+
+  /* ---------- Stats finales ---------- */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:2rem}
+  .stat{background:var(--paper);padding:1.5rem 1rem;text-align:center}
+  .stat .v{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,4.5vw,2.4rem);
+    color:var(--seal);line-height:1}
+  .stat .l{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);
+    margin-top:.45rem}
+  .stats__note{text-align:center;font-family:var(--serif);font-style:italic;color:var(--mist);
+    margin-top:1.3rem;font-size:1.02rem}
+
+  /* ---------- Coup de cœur ---------- */
+  .finale{position:relative;padding-block:clamp(4rem,10vh,7rem);text-align:center;overflow:hidden}
+  .finale__zh{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--cjk);
+    font-weight:700;font-size:min(40vw,420px);color:rgba(178,58,46,.045);z-index:0;
+    pointer-events:none;user-select:none}
+  .finale__in{position:relative;z-index:1;max-width:40ch;margin:0 auto}
+  .finale .eyebrow{justify-content:center}
+  .finale .eyebrow::before{display:none}
+  .finale h2{font-family:var(--serif);font-size:clamp(2rem,6vw,3.2rem);margin:.3rem 0 1.4rem}
+  .finale blockquote{margin:0;font-family:var(--serif);font-style:italic;
+    font-size:clamp(1.25rem,3.4vw,1.75rem);line-height:1.45;color:var(--ink)}
+  .finale__sign{margin-top:2rem;font-size:.9rem;letter-spacing:.05em;color:var(--mist)}
+  .finale__sign b{color:var(--seal);font-weight:600}
+
+  footer{padding:2.5rem var(--pad) 3rem;text-align:center;color:var(--mist);
+    font-size:.82rem;border-top:1px solid var(--line)}
+
+  /* ---------- Révélations au défilement ---------- */
+  .reveal{opacity:0;transform:translateY(26px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.22,.61,.36,1)}
+  .seal{opacity:0;transform:rotate(-6deg) scale(.6)}
+  .seal.in{opacity:1;transform:rotate(-6deg) scale(1);transition:opacity .5s ease,transform .55s cubic-bezier(.34,1.56,.64,1)}
+  @media (prefers-reduced-motion: reduce){
+    .reveal,.seal{opacity:1 !important;transform:none !important;transition:none !important}
+    .scrollcue span{animation:none}
+    .route__path{stroke-dasharray:none !important;stroke-dashoffset:0 !important}
+  }
+
+  @media(max-width:560px){
+    .moment{grid-template-columns:1fr;gap:.5rem}
+    .moment__n{margin-bottom:.2rem}
+    .seal-card{grid-template-columns:1fr;text-align:left;gap:1rem}
+    .seal{transform:rotate(-6deg)}
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-rail" aria-hidden="true"><div class="scroll-rail__fill" id="railFill"></div></div>
+
+<nav class="dotnav" aria-label="Étapes du voyage">
+  <a href="#changsha"    data-label="Changsha"    style="--dot:var(--c-changsha)"></a>
+  <a href="#zhangjiajie" data-label="Zhangjiajie" style="--dot:var(--c-zhangjiajie)"></a>
+  <a href="#furong"      data-label="Furong"      style="--dot:var(--c-furong)"></a>
+  <a href="#fenghuang"   data-label="Fenghuang"   style="--dot:var(--c-fenghuang)"></a>
+  <a href="#guilin"      data-label="Guilin"      style="--dot:var(--c-guilin)"></a>
+  <a href="#yangshuo"    data-label="Yangshuo"    style="--dot:var(--c-yangshuo)"></a>
+  <a href="#chongqing"   data-label="Chongqing"   style="--dot:var(--c-chongqing)"></a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero__zh" aria-hidden="true">中国</div>
+  <div class="wrap hero__inner">
+    <div class="hero__eyebrow">29 juin – 22 juillet 2025 · 24 jours</div>
+    <h1>Notre voyage <em>en Chine</em></h1>
+    <p class="hero__sub">Sept étapes, d'un seul trait de pinceau — des montagnes dans la brume jusqu'au fond du bol de hot pot.</p>
+    <div class="hero__by">L'itinéraire de <b>Florent &amp; Zoé</b></div>
+  </div>
+
+  <div class="wrap route" aria-hidden="true">
+    <svg id="routeSvg" viewBox="0 0 1040 300" preserveAspectRatio="xMidYMid meet" role="img">
+      <path class="route__path route__path--ghost" id="routeGhost"></path>
+      <path class="route__path" id="routeLine"></path>
+      <g id="routeStops"></g>
+    </svg>
+    <div class="route__hint">Bruxelles → Changsha → Zhangjiajie → Furong → Fenghuang → Guilin → Yangshuo → Chongqing → Bruxelles</div>
+  </div>
+
+  <div class="scrollcue" aria-hidden="true">Déroulez<span></span></div>
+</header>
+
+<!-- ============ DÉPART ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="eyebrow reveal">29 juin → 1ᵉʳ juillet</div>
+    <h2 class="reveal">Le grand départ</h2>
+    <p class="lede reveal">Une nuit blanche avant l'avion, deux vols, une escale, seize heures de fuseaux horaires à traverser : direction Changsha.</p>
+    <div class="legs reveal">
+      <div class="leg">
+        <svg class="leg__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <b>Check-in Bruxelles</b><span>29 juin · nuit blanche en vue</span>
+      </div>
+      <div class="leg">
+        <svg class="leg__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-5L9 8 6 4 4 4l2 6-4 1z"/></svg>
+        <b>Bruxelles → Pékin</b><span>13h de vol + 1h55 d'escale</span>
+      </div>
+      <div class="leg">
+        <svg class="leg__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M12 2c2.5 3 2.5 17 0 20M12 2c-2.5 3-2.5 17 0 20"/></svg>
+        <b>Pékin → Changsha</b><span>6h40 de vol</span>
+      </div>
+      <div class="leg">
+        <svg class="leg__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16L2 11l13 3 3-4h2l-2 6z"/><path d="M2 20h12"/></svg>
+        <b>Arrivée Changsha</b><span>1ᵉʳ juillet · 10h du matin</span>
+      </div>
+    </div>
+  </div>
+  <svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" style="--accent:var(--c-changsha)">
+    <path d="M0,120 L0,70 C120,40 180,90 280,62 C380,34 440,82 560,58 C690,32 760,80 880,55 C1000,32 1070,72 1200,52 L1200,120 Z" fill="var(--accent)" opacity=".12"/>
+    <path d="M0,120 L0,92 C140,72 220,100 340,82 C470,62 540,96 680,80 C820,64 900,98 1040,82 C1120,72 1170,86 1200,82 L1200,120 Z" fill="var(--accent)" opacity=".2"/>
+  </svg>
+</section>
+
+<!-- ============ CHANGSHA ============ -->
+<section class="chapter" id="changsha" style="--accent:var(--c-changsha)">
+  <div class="chapter__zh" aria-hidden="true">长沙</div>
+  <div class="wrap">
+    <div class="chapter__head">
+      <div class="stage reveal"><span class="num">01</span>Étape · 1 — 3 juillet</div>
+      <h2 class="reveal">Changsha <span class="chapter__pin">长沙</span></h2>
+      <p class="chapter__amb reveal">L'effervescence électrique d'une ville qui mange épicé à toute heure et ne dort jamais vraiment.</p>
+      <div class="facts reveal">
+        <div class="fact"><b>3</b> nuits</div>
+        <div class="fact"><b>2 100</b> ans, l'âge de la momie</div>
+        <div class="fact"><b>6</b> plats à goûter</div>
+      </div>
+    </div>
+
+    <div class="moments">
+      <div class="moment reveal"><div class="moment__n">1</div><div>
+        <h3>Le choc d'arrivée</h3>
+        <p>Direct de l'avion à la rue Taiping : riz sauté au porc et piments verts, le plat signature, pour fêter l'arrivée. Un tour autour de l'IFS pour s'acclimater, puis au lit tôt — le décalage horaire n'attendra pas.</p>
+      </div></div>
+      <div class="moment reveal"><div class="moment__n">2</div><div>
+        <h3>Une momie, Mao et du tofu qui sent fort</h3>
+        <p>Au programme du lendemain : la momie Han du Musée du Hunan, Mao jeune en statue géante sur Orange Island, et le tofu fermenté de la rue Taiping — l'odeur fait peur, paraît-il, mais le goût rassure.</p>
+      </div></div>
+    </div>
+
+    <div class="seal-card reveal">
+      <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+        <rect x="6" y="6" width="88" height="88" rx="10" fill="none" stroke="var(--seal)" stroke-width="4"/>
+        <text x="50" y="50" font-family="var(--cjk)" font-size="52" font-weight="700" fill="var(--seal)" text-anchor="middle" dominant-baseline="central">知</text>
+      </svg>
+      <div class="seal-card__txt">
+        <div class="k">Le saviez-vous ?</div>
+        <p>La momie de Xin Zhui, retrouvée en 1971 et vieille de plus de 2 100 ans, était si bien conservée que sa peau était encore élastique à sa découverte.</p>
+      </div>
+    </div>
+
+    <div class="table">
+      <div class="table__h reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2v7a3 3 0 0 0 6 0V2M8 2v20M19 2c-2 1-3 4-3 7s1 4 3 4v9"/></svg>Goûté à Changsha</div>
+      <div class="dishes reveal">
+        <div class="dish"><b>Riz au porc épicé</b><span>— le plat signature</span></div>
+        <div class="dish"><b>Tofu fermenté frit</b><span>— ça sent fort, ça régale</span></div>
+        <div class="dish"><b>Malatang</b><span>— brochettes mijotées</span></div>
+        <div class="dish"><b>Boulettes de riz au lait</b><span>— le dessert anti-piment</span></div>
+        <div class="dish"><b>Poulet sauce Mao</b><span>— froid, soja, ail, piment</span></div>
+        <div class="dish"><b>Cuisine Xiang</b><span>— plus forte que le Sichuan</span></div>
+      </div>
+    </div>
+  </div>
+  <svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" style="--accent:var(--c-zhangjiajie)">
+    <path d="M0,120 L0,58 C90,18 150,70 250,40 C360,8 430,64 540,42 C660,18 740,66 860,40 C980,14 1080,58 1200,36 L1200,120 Z" fill="var(--accent)" opacity=".12"/>
+    <path d="M0,120 L0,90 C130,66 210,98 330,80 C470,60 540,96 690,78 C830,62 920,96 1060,80 C1130,72 1180,84 1200,80 L1200,120 Z" fill="var(--accent)" opacity=".2"/>
+  </svg>
+</section>
+
+<!-- ============ ZHANGJIAJIE ============ -->
+<section class="chapter" id="zhangjiajie" style="--accent:var(--c-zhangjiajie)">
+  <div class="chapter__zh" aria-hidden="true">张家界</div>
+  <div class="wrap">
+    <div class="chapter__head">
+      <div class="stage reveal"><span class="num">02</span>Étape · 3 — 6 juillet</div>
+      <h2 class="reveal">Zhangjiajie <span class="chapter__pin">张家界</span></h2>
+      <p class="chapter__amb reveal">Marcher dans un décor de film fantastique grandeur nature, la tête dans la brume.</p>
+      <div class="facts reveal">
+        <div class="fact"><b>3</b> nuits</div>
+        <div class="fact"><b>3</b> billets différents !</div>
+        <div class="fact"><b>35°C</b> attendus</div>
+      </div>
+    </div>
+
+    <div class="moments">
+      <div class="moment reveal"><div class="moment__n">1</div><div>
+        <h3>Ne pas vouloir tout faire en un jour</h3>
+        <p>Le piège qu'on veut éviter : enchaîner Tianmen, Yuanjiajie et le Glass Bridge en une seule journée. Chaque site se mérite une demi-journée, dans des zones opposées du parc. On étale donc sur deux jours, la météo en juge de paix.</p>
+      </div></div>
+      <div class="moment reveal"><div class="moment__n">2</div><div>
+        <h3>La Porte du Ciel</h3>
+        <p>Téléphérique panoramique jusqu'à l'arche naturelle de Tianmen, sky walk en verre à 1 500 mètres, et pour les fous : une location d'exosquelette pour grimper les marches. On verra si on ose.</p>
+      </div></div>
+      <div class="moment reveal"><div class="moment__n">3</div><div>
+        <h3>L'effet Avatar, en vrai</h3>
+        <p>Réveil avant l'aube, ascenseur Bailong, et les pitons de grès qui émergent de la brume entre 6h et 9h. Coucher de soleil depuis la plateforme d'observation — sans doute l'un des grands moments du voyage.</p>
+      </div></div>
+    </div>
+
+    <div class="seal-card reveal">
+      <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+        <rect x="6" y="6" width="88" height="88" rx="10" fill="none" stroke="var(--seal)" stroke-width="4"/>
+        <text x="50" y="50" font-family="var(--cjk)" font-size="52" font-weight="700" fill="var(--seal)" text-anchor="middle" dominant-baseline="central">奇</text>
+      </svg>
+      <div class="seal-card__txt">
+        <div class="k">Le saviez-vous ?</div>
+        <p>Ces pitons de grès ont directement inspiré les paysages flottants du film Avatar — un sentier porte même le nom « Avatar Hallelujah Mountain ».</p>
+      </div>
+    </div>
+
+    <div class="table">
+      <div class="table__h reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2v7a3 3 0 0 0 6 0V2M8 2v20M19 2c-2 1-3 4-3 7s1 4 3 4v9"/></svg>Goûté à Zhangjiajie · cuisine Tujia</div>
+      <div class="dishes reveal">
+        <div class="dish"><b>Viande fumée Tujia</b><span>— fumage artisanal de montagne</span></div>
+        <div class="dish"><b>Sanglier sauvage</b><span>— grillé aux épices locales</span></div>
+        <div class="dish"><b>Fougères sautées</b><span>— saisonnières, à l'huile et au piment</span></div>
+        <div class="dish"><b>Riz en pot de terre</b><span>— cuisson lente paysanne</span></div>
+        <div class="dish"><b>Zongzi Tujia</b><span>— riz gluant en feuille de bambou</span></div>
+      </div>
+    </div>
+  </div>
+  <svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" style="--accent:var(--c-furong)">
+    <path d="M0,120 L0,72 C120,46 180,86 300,64 C420,42 480,84 600,62 C720,40 800,82 920,60 C1040,40 1110,74 1200,58 L1200,120 Z" fill="var(--accent)" opacity=".12"/>
+    <path d="M0,120 L0,94 C150,76 230,100 350,86 C490,68 560,98 700,84 C840,70 920,98 1060,84 C1130,77 1180,88 1200,84 L1200,120 Z" fill="var(--accent)" opacity=".2"/>
+  </svg>
+</section>
+
+<!-- ============ FURONG ============ -->
+<section class="chapter" id="furong" style="--accent:var(--c-furong)">
+  <div class="chapter__zh" aria-hidden="true">芙蓉镇</div>
+  <div class="wrap">
+    <div class="chapter__head">
+      <div class="stage reveal"><span class="num">03</span>Étape · 6 juillet</div>
+      <h2 class="reveal">Furong <span class="chapter__pin">芙蓉镇</span></h2>
+      <p class="chapter__amb reveal">La pause carte postale entre deux trains : un village suspendu au-dessus d'une cascade.</p>
+      <div class="facts reveal">
+        <div class="fact"><b>½</b> journée</div>
+        <div class="fact"><b>1</b> cascade au cœur du village</div>
+        <div class="fact"><b>1986</b> le film qui l'a rendu célèbre</div>
+      </div>
+    </div>
+
+    <div class="moments">
+      <div class="moment reveal"><div class="moment__n">1</div><div>
+        <h3>Cascades et ruelles sur pilotis</h3>
+        <p>Arrivée en matinée, montée directe vers la cascade qui traverse le village avant la foule de midi. L'après-midi, on compte se perdre dans les ruelles en pilotis Tujia, sans itinéraire, juste pour le plaisir.</p>
+      </div></div>
+      <div class="moment reveal"><div class="moment__n">2</div><div>
+        <h3>Le village qui s'illumine</h3>
+        <p>On dînera en terrasse au bord de la rivière, pile au moment où les lumières s'allument une à une. Pas besoin de mise en scène : c'est juste comme ça, le soir, à Furong.</p>
+      </div></div>
+    </div>
+
+    <div class="seal-card reveal">
+      <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+        <rect x="6" y="6" width="88" height="88" rx="10" fill="none" stroke="var(--seal)" stroke-width="4"/>
+        <text x="50" y="50" font-family="var(--cjk)" font-size="52" font-weight="700" fill="var(--seal)" text-anchor="middle" dominant-baseline="central">影</text>
+      </svg>
+      <div class="seal-card__txt">
+        <div class="k">Le saviez-vous ?</div>
+        <p>Furong Zhen doit sa renommée nationale au film « Hibiscus Town », tourné ici en 1986. Le village est minuscule mais dense en culture Tujia.</p>
+      </div>
+    </div>
+
+    <div class="table">
+      <div class="table__h reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2v7a3 3 0 0 0 6 0V2M8 2v20M19 2c-2 1-3 4-3 7s1 4 3 4v9"/></svg>Goûté à Furong</div>
+      <div class="dishes reveal">
+        <div class="dish"><b>Rice tofu</b><span>— 2-3 yuans, l'incontournable</span></div>
+        <div class="dish"><b>Poisson fermenté</b><span>— umami intense</span></div>
+        <div class="dish"><b>Gâteau de riz gluant</b><span>— teintes naturelles</span></div>
+        <div class="dish"><b>Légumes sauvages</b><span>— foragés en montagne</span></div>
+      </div>
+    </div>
+  </div>
+  <svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" style="--accent:var(--c-fenghuang)">
+    <path d="M0,120 L0,64 C110,30 170,80 290,52 C410,24 480,76 600,52 C730,26 800,74 920,50 C1040,28 1110,66 1200,48 L1200,120 Z" fill="var(--accent)" opacity=".12"/>
+    <path d="M0,120 L0,92 C140,70 220,98 340,82 C480,64 550,96 690,80 C830,66 910,96 1050,82 C1130,74 1180,86 1200,82 L1200,120 Z" fill="var(--accent)" opacity=".2"/>
+  </svg>
+</section>
+
+<!-- ============ FENGHUANG ============ -->
+<section class="chapter" id="fenghuang" style="--accent:var(--c-fenghuang)">
+  <div class="chapter__zh" aria-hidden="true">凤凰</div>
+  <div class="wrap">
+    <div class="chapter__head">
+      <div class="stage reveal"><span class="num">04</span>Étape · 7 — 9 juillet</div>
+      <h2 class="reveal">Fenghuang <span class="chapter__pin">凤凰</span></h2>
+      <p class="chapter__amb reveal">Une ville ancienne qui semble flotter sur l'eau, surtout à l'aube.</p>
+      <div class="facts reveal">
+        <div class="fact"><b>3</b> nuits</div>
+        <div class="fact"><b>6h</b> le réveil qui change tout</div>
+        <div class="fact"><b>1</b> barque au coucher du soleil</div>
+      </div>
+    </div>
+
+    <div class="moments">
+      <div class="moment reveal"><div class="moment__n">1</div><div>
+        <h3>Fenghuang à l'aube</h3>
+        <p>Le moment qu'on attend le plus : se lever à 6h. Les vieilles maisons sur pilotis émergeront de la brume, pas une autre tête levée dans la rue, juste le fleuve Tuojiang et nous.</p>
+      </div></div>
+      <div class="moment reveal"><div class="moment__n">2</div><div>
+        <h3>Barque et bijoux d'argent</h3>
+        <p>Balade en barque négociée avec les bateliers au coucher du soleil, puis dîner sur une terrasse qui s'illumine au bord de l'eau. Et les bijoux d'argent Miao au marché, qu'on ira sûrement admirer longuement.</p>
+      </div></div>
+    </div>
+
+    <div class="seal-card reveal">
+      <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+        <rect x="6" y="6" width="88" height="88" rx="10" fill="none" stroke="var(--seal)" stroke-width="4"/>
+        <text x="50" y="50" font-family="var(--cjk)" font-size="52" font-weight="700" fill="var(--seal)" text-anchor="middle" dominant-baseline="central">银</text>
+      </svg>
+      <div class="seal-card__txt">
+        <div class="k">Le saviez-vous ?</div>
+        <p>Chez les Miao, l'argent porté n'est pas que décoratif : plus une famille en possède, plus elle affiche sa richesse — certaines coiffures pèsent plusieurs kilos.</p>
+      </div>
+    </div>
+
+    <div class="table">
+      <div class="table__h reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2v7a3 3 0 0 0 6 0V2M8 2v20M19 2c-2 1-3 4-3 7s1 4 3 4v9"/></svg>Goûté à Fenghuang · cuisine Miao</div>
+      <div class="dishes reveal">
+        <div class="dish"><b>Soupe de poisson aigre</b><span>— le plat signature</span></div>
+        <div class="dish"><b>Gâteau de riz gluant</b><span>— noir-violet, dense</span></div>
+        <div class="dish"><b>Légumes fermentés</b><span>— sur toutes les tables</span></div>
+        <div class="dish"><b>Galettes pimentées</b><span>— street food de balade</span></div>
+        <div class="dish"><b>Thé aiguilles d'argent</b><span>— à boire sans se presser</span></div>
+      </div>
+    </div>
+  </div>
+  <svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" style="--accent:var(--c-guilin)">
+    <path d="M0,120 L0,70 C120,42 180,84 300,60 C420,36 490,80 610,58 C730,36 810,78 930,56 C1050,36 1120,70 1200,54 L1200,120 Z" fill="var(--accent)" opacity=".12"/>
+    <path d="M0,120 L0,94 C150,74 230,100 350,86 C490,68 560,98 700,84 C840,70 920,98 1060,84 C1130,77 1180,88 1200,84 L1200,120 Z" fill="var(--accent)" opacity=".2"/>
+  </svg>
+</section>
+
+<!-- ============ GUILIN ============ -->
+<section class="chapter" id="guilin" style="--accent:var(--c-guilin)">
+  <div class="chapter__zh" aria-hidden="true">桂林</div>
+  <div class="wrap">
+    <div class="chapter__head">
+      <div class="stage reveal"><span class="num">05</span>Étape · 9 — 12 juillet</div>
+      <h2 class="reveal">Guilin <span class="chapter__pin">桂林</span></h2>
+      <p class="chapter__amb reveal">La pause détente avant l'effervescence retrouvée — version spa et bouillon de nouilles.</p>
+      <div class="facts reveal">
+        <div class="fact"><b>3</b> nuits</div>
+        <div class="fact"><b>4h</b> de croisière</div>
+        <div class="fact"><b>20¥</b> le paysage du billet</div>
+      </div>
+    </div>
+
+    <div class="moments">
+      <div class="moment reveal"><div class="moment__n">1</div><div>
+        <h3>Mode pause totale</h3>
+        <p>Après l'enchaînement Zhangjiajie–Furong–Fenghuang, place au repos : massage traditionnel, café dans les ruelles, et une petite montée de quinze minutes sur la colline Fubo pour la vue sur la rivière Li.</p>
+      </div></div>
+      <div class="moment reveal"><div class="moment__n">2</div><div>
+        <h3>La croisière sur la rivière Li</h3>
+        <p>Quatre heures de pitons karstiques qui défileront, de Guilin à Yangshuo. Avec sûrement la drôle de sensation d'avoir déjà vu ce paysage — il est imprimé sur le billet de 20 yuans.</p>
+      </div></div>
+    </div>
+
+    <div class="seal-card reveal">
+      <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+        <rect x="6" y="6" width="88" height="88" rx="10" fill="none" stroke="var(--seal)" stroke-width="4"/>
+        <text x="50" y="50" font-family="var(--cjk)" font-size="52" font-weight="700" fill="var(--seal)" text-anchor="middle" dominant-baseline="central">江</text>
+      </svg>
+      <div class="seal-card__txt">
+        <div class="k">Le saviez-vous ?</div>
+        <p>Le paysage qu'on découvre depuis le bateau est si emblématique qu'il figure… sur le billet de 20 yuans.</p>
+      </div>
+    </div>
+
+    <div class="table">
+      <div class="table__h reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2v7a3 3 0 0 0 6 0V2M8 2v20M19 2c-2 1-3 4-3 7s1 4 3 4v9"/></svg>Goûté à Guilin</div>
+      <div class="dishes reveal">
+        <div class="dish"><b>Nouilles de riz</b><span>— debout, avant 9h</span></div>
+        <div class="dish"><b>Beer fish</b><span>— braisé à la bière</span></div>
+        <div class="dish"><b>Vin d'osmanthus</b><span>— doux, à ramener</span></div>
+        <div class="dish"><b>Taro de Lipu</b><span>— sucré et fondant</span></div>
+        <div class="dish"><b>Nouilles aux escargots</b><span>— sent fort, régale</span></div>
+        <div class="dish"><b>Nouilles paysannes</b><span>— petit-déj rural</span></div>
+      </div>
+    </div>
+  </div>
+  <svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" style="--accent:var(--c-yangshuo)">
+    <path d="M0,120 L0,66 C110,34 170,82 290,56 C410,30 480,78 600,54 C730,30 810,76 930,52 C1050,32 1120,68 1200,50 L1200,120 Z" fill="var(--accent)" opacity=".12"/>
+    <path d="M0,120 L0,92 C150,72 230,100 350,84 C490,66 560,98 700,82 C840,68 920,98 1060,82 C1130,75 1180,86 1200,82 L1200,120 Z" fill="var(--accent)" opacity=".2"/>
+  </svg>
+</section>
+
+<!-- ============ YANGSHUO ============ -->
+<section class="chapter" id="yangshuo" style="--accent:var(--c-yangshuo)">
+  <div class="chapter__zh" aria-hidden="true">阳朔</div>
+  <div class="wrap">
+    <div class="chapter__head">
+      <div class="stage reveal"><span class="num">06</span>Étape · 12 — 15 juillet</div>
+      <h2 class="reveal">Yangshuo <span class="chapter__pin">阳朔</span></h2>
+      <p class="chapter__amb reveal">Vélo dans les rizières karstiques le jour, piscine méritée le soir.</p>
+      <div class="facts reveal">
+        <div class="fact"><b>3</b> nuits</div>
+        <div class="fact"><b>1</b> piscine de récompense</div>
+        <div class="fact"><b>70 min</b> de spectacle sur la rivière</div>
+      </div>
+    </div>
+
+    <div class="moments">
+      <div class="moment reveal"><div class="moment__n">1</div><div>
+        <h3>25 minutes de train, et la piscine</h3>
+        <p>À peine descendus du train, on troquera les musées pour un maillot de bain — la récompense après tant de marche. Le soir même, location de scooter pour repérer la campagne.</p>
+      </div></div>
+      <div class="moment reveal"><div class="moment__n">2</div><div>
+        <h3>Rizières et rivière</h3>
+        <p>À vélo jusqu'à Moon Hill à travers les rizières, puis kayak sur la Yulong — plus calme et plus belle que la Li River, et sans les bateaux de croisière.</p>
+      </div></div>
+      <div class="moment reveal"><div class="moment__n">3</div><div>
+        <h3>Impression Liu Sanjie</h3>
+        <p>Le soir, un spectacle en plein air dont la scène est littéralement la rivière, avec les montagnes karstiques éclairées en toile de fond. Billets VIP à réserver à l'avance — ça promet.</p>
+      </div></div>
+    </div>
+
+    <div class="seal-card reveal">
+      <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+        <rect x="6" y="6" width="88" height="88" rx="10" fill="none" stroke="var(--seal)" stroke-width="4"/>
+        <text x="50" y="50" font-family="var(--cjk)" font-size="52" font-weight="700" fill="var(--seal)" text-anchor="middle" dominant-baseline="central">戏</text>
+      </svg>
+      <div class="seal-card__txt">
+        <div class="k">Le saviez-vous ?</div>
+        <p>Le spectacle « Impression Liu Sanjie » a été mis en scène par Zhang Yimou, le réalisateur de « Hero », sur une scène 100 % naturelle : la rivière elle-même.</p>
+      </div>
+    </div>
+
+    <div class="table">
+      <div class="table__h reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2v7a3 3 0 0 0 6 0V2M8 2v20M19 2c-2 1-3 4-3 7s1 4 3 4v9"/></svg>Goûté à Yangshuo</div>
+      <div class="dishes reveal">
+        <div class="dish"><b>Beer fish original</b><span>— bière, piments, tomates</span></div>
+        <div class="dish"><b>Cuisine paysanne</b><span>— peut-être le meilleur repas</span></div>
+        <div class="dish"><b>Riz en tube de bambou</b><span>— cuit dans le bambou</span></div>
+        <div class="dish"><b>Gâteau à l'osmanthus</b><span>— douceur florale</span></div>
+      </div>
+    </div>
+  </div>
+  <svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" style="--accent:var(--c-chongqing)">
+    <path d="M0,120 L0,60 C100,24 160,78 280,48 C400,20 470,74 590,50 C720,24 800,72 920,48 C1040,24 1110,64 1200,46 L1200,120 Z" fill="var(--accent)" opacity=".12"/>
+    <path d="M0,120 L0,90 C140,66 220,98 340,80 C480,60 550,96 690,78 C830,62 910,96 1050,80 C1130,72 1180,86 1200,80 L1200,120 Z" fill="var(--accent)" opacity=".2"/>
+  </svg>
+</section>
+
+<!-- ============ CHONGQING ============ -->
+<section class="chapter" id="chongqing" style="--accent:var(--c-chongqing)">
+  <div class="chapter__zh" aria-hidden="true">重庆</div>
+  <div class="wrap">
+    <div class="chapter__head">
+      <div class="stage reveal"><span class="num">07</span>Étape · 15 — 21 juillet</div>
+      <h2 class="reveal">Chongqing <span class="chapter__pin">重庆</span></h2>
+      <p class="chapter__amb reveal">La mégapole vertigineuse qui carbure au piment et au métro qui traverse les immeubles.</p>
+      <div class="facts reveal">
+        <div class="fact"><b>6</b> nuits, notre plus longue étape</div>
+        <div class="fact"><b>30 M+</b> habitants</div>
+        <div class="fact"><b>7</b> plats à tester</div>
+      </div>
+    </div>
+
+    <div class="moments">
+      <div class="moment reveal"><div class="moment__n">1</div><div>
+        <h3>Hot pot et Voyage de Chihiro</h3>
+        <p>Premier soir, premier choc en perspective : un hot pot au suif de bœuf et au piment du Sichuan, bien plus intense que tout le reste. Puis Hongya Cave illuminée — sa ressemblance avec le décor du Voyage de Chihiro est troublante.</p>
+      </div></div>
+      <div class="moment reveal"><div class="moment__n">2</div><div>
+        <h3>Vieille ville et métro extraordinaire</h3>
+        <p>Ciqikou au bord du Jialing, calme et authentique le matin. Et le moment qu'on a hâte de voir : une rame de métro qui surgit directement à travers un immeuble d'habitation, à Liziba.</p>
+      </div></div>
+      <div class="moment reveal"><div class="moment__n">3</div><div>
+        <h3>Yangtsé, Dazu et le dernier hot pot</h3>
+        <p>Une journée aux sculptures bouddhistes de Dazu (le bouddha couché de 31 mètres !), une croisière nocturne pour le skyline depuis l'eau, et un dernier hot pot — ou deux, pour comparer sérieusement.</p>
+      </div></div>
+    </div>
+
+    <div class="seal-card reveal">
+      <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+        <rect x="6" y="6" width="88" height="88" rx="10" fill="none" stroke="var(--seal)" stroke-width="4"/>
+        <text x="50" y="50" font-family="var(--cjk)" font-size="52" font-weight="700" fill="var(--seal)" text-anchor="middle" dominant-baseline="central">辣</text>
+      </svg>
+      <div class="seal-card__txt">
+        <div class="k">Le saviez-vous ?</div>
+        <p>Chongqing compte plus de 30 millions d'habitants — mais un relief si découpé qu'une ligne de métro traverse carrément un immeuble résidentiel.</p>
+      </div>
+    </div>
+
+    <div class="table">
+      <div class="table__h reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2v7a3 3 0 0 0 6 0V2M8 2v20M19 2c-2 1-3 4-3 7s1 4 3 4v9"/></svg>Goûté à Chongqing</div>
+      <div class="dishes reveal">
+        <div class="dish"><b>Hot pot</b><span>— le boss final du piment</span></div>
+        <div class="dish"><b>Petites nouilles épicées</b><span>— servies en 3 minutes</span></div>
+        <div class="dish"><b>Mouthwatering chicken</b><span>— froid, une révélation</span></div>
+        <div class="dish"><b>Poulet aux piments séchés</b><span>— on trie avant de manger</span></div>
+        <div class="dish"><b>Dumplings de Ciqikou</b><span>— croustillants</span></div>
+        <div class="dish"><b>Nouilles aigre-piquantes</b><span>— bouillon aigre-doux-épicé</span></div>
+      </div>
+    </div>
+  </div>
+  <svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" style="--accent:var(--c-changsha)">
+    <path d="M0,120 L0,74 C130,50 210,90 330,68 C470,44 540,86 680,64 C820,42 900,84 1040,64 C1120,52 1170,72 1200,66 L1200,120 Z" fill="var(--ink)" opacity=".08"/>
+  </svg>
+</section>
+
+<!-- ============ RETOUR ============ -->
+<section class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="eyebrow reveal">21 → 22 juillet</div>
+    <h2 class="reveal">Le retour</h2>
+    <p class="lede reveal">Dernière balade à Jiefangbei, valises enregistrées, et 10h35 de vol via Pékin. Le plan de Zoé pour gérer la fatigue du retour : arrêter de calculer et suivre son instinct.</p>
+    <div class="legs reveal">
+      <div class="leg">
+        <svg class="leg__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2l3 6h6l3-6M4 8h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>
+        <b>Souvenirs &amp; check-out</b><span>21 juillet · Jiefangbei</span>
+      </div>
+      <div class="leg">
+        <svg class="leg__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-5L9 8 6 4 4 4l2 6-4 1z"/></svg>
+        <b>Chongqing → Pékin</b><span>21h15 → 23h45</span>
+      </div>
+      <div class="leg">
+        <svg class="leg__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16L2 11l13 3 3-4h2l-2 6z"/><path d="M2 20h12"/></svg>
+        <b>Pékin → Bruxelles</b><span>2h10 → 6h45 · escale 2h25</span>
+      </div>
+      <div class="leg">
+        <svg class="leg__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
+        <b>Retour à la maison</b><span>22 juillet · 6h45</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LE CHIFFRE DU VOYAGE ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="eyebrow reveal">Le voyage en chiffres</div>
+    <h2 class="reveal">Ce qui nous attend</h2>
+    <div class="stats reveal">
+      <div class="stat"><div class="v">24</div><div class="l">jours</div></div>
+      <div class="stat"><div class="v">7</div><div class="l">destinations</div></div>
+      <div class="stat"><div class="v">≈19 650</div><div class="l">km à parcourir</div></div>
+      <div class="stat"><div class="v">6</div><div class="l">trains</div></div>
+      <div class="stat"><div class="v">4</div><div class="l">vols</div></div>
+      <div class="stat"><div class="v">37</div><div class="l">plats à goûter</div></div>
+      <div class="stat"><div class="v">1</div><div class="l">nuit blanche en vue</div></div>
+    </div>
+    <p class="stats__note reveal">Presque la moitié du tour de la Terre, pour deux assiettes de hot pot en plus.</p>
+  </div>
+</section>
+
+<footer>
+  Notre voyage en Chine · 29 juin – 22 juillet 2025 · carnet de route à dérouler
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Tracé de la route : ligne lissée passant par les escales ---- */
+  var stops = [
+    {x:30,  y:215, label:"Bruxelles", muted:true,  anchor:"start"},
+    {x:175, y:130, label:"Changsha",  anchor:"middle"},
+    {x:320, y:70,  label:"Zhangjiajie",anchor:"middle"},
+    {x:450, y:155, label:"Furong",    anchor:"middle"},
+    {x:585, y:90,  label:"Fenghuang", anchor:"middle"},
+    {x:720, y:175, label:"Guilin",    anchor:"middle"},
+    {x:850, y:105, label:"Yangshuo",  anchor:"middle"},
+    {x:1010,y:160, label:"Chongqing", anchor:"end"}
+  ];
+  function smoothPath(pts){
+    if(pts.length<2) return "";
+    var d="M"+pts[0].x+","+pts[0].y, t=0.5;
+    for(var i=0;i<pts.length-1;i++){
+      var p0=pts[i-1]||pts[i], p1=pts[i], p2=pts[i+1], p3=pts[i+2]||p2;
+      var c1x=p1.x+(p2.x-p0.x)/6*t*2, c1y=p1.y+(p2.y-p0.y)/6*t*2;
+      var c2x=p2.x-(p3.x-p1.x)/6*t*2, c2y=p2.y-(p3.y-p1.y)/6*t*2;
+      d+=" C"+c1x.toFixed(1)+","+c1y.toFixed(1)+" "+c2x.toFixed(1)+","+c2y.toFixed(1)+" "+p2.x+","+p2.y;
+    }
+    return d;
+  }
+  var d = smoothPath(stops);
+  var line=document.getElementById('routeLine');
+  var ghost=document.getElementById('routeGhost');
+  if(line){ line.setAttribute('d',d); }
+  if(ghost){ ghost.setAttribute('d',d); }
+
+  var stopsG=document.getElementById('routeStops');
+  if(stopsG){
+    stops.forEach(function(s){
+      var c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx',s.x); c.setAttribute('cy',s.y); c.setAttribute('r',s.muted?4.5:5.5);
+      c.setAttribute('class','route__stop'+(s.muted?' route__stop--start':''));
+      stopsG.appendChild(c);
+      var t=document.createElementNS('http://www.w3.org/2000/svg','text');
+      t.setAttribute('x',s.x); t.setAttribute('y',s.y-14);
+      t.setAttribute('text-anchor',s.anchor);
+      t.setAttribute('class','route__label'+(s.muted?' route__label--muted':''));
+      t.textContent=s.label;
+      stopsG.appendChild(t);
+    });
+  }
+
+  /* Animation de tracé */
+  if(line && !reduce){
+    var len = line.getTotalLength();
+    line.style.strokeDasharray = len;
+    line.style.strokeDashoffset = len;
+    requestAnimationFrame(function(){
+      line.style.transition = 'stroke-dashoffset 2.6s cubic-bezier(.65,.05,.36,1) .35s';
+      line.style.strokeDashoffset = '0';
+    });
+  }
+
+  /* ---- Révélations au défilement ---- */
+  var revealEls=[].slice.call(document.querySelectorAll('.reveal, .seal'));
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    },{threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---- Jauge de déroulé ---- */
+  var fill=document.getElementById('railFill');
+  function onScroll(){
+    if(fill){
+      var h=document.documentElement.scrollHeight-window.innerHeight;
+      var p=h>0?(window.scrollY/h):0;
+      fill.style.height=(p*100)+'%';
+    }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  /* ---- Nav latérale active ---- */
+  var navLinks=[].slice.call(document.querySelectorAll('.dotnav a'));
+  var sections=navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var i=sections.indexOf(e.target);
+          navLinks.forEach(function(a){a.classList.remove('active')});
+          if(i>-1) navLinks[i].classList.add('active');
+        }
+      });
+    },{threshold:0.4});
+    sections.forEach(function(s){ if(s) io2.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
